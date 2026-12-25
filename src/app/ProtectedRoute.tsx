@@ -1,0 +1,28 @@
+import { useEffect } from 'react'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
+
+import { scheduleRefreshAt } from '../lib/api'
+import { useAuthStore } from '../features/auth/store'
+import { useMe } from '../features/auth/hooks'
+
+export default function ProtectedRoute() {
+  const accessToken = useAuthStore((s) => s.accessToken)
+  const expiresAt = useAuthStore((s) => s.expiresAt)
+  const location = useLocation()
+
+  const { data: me, isError } = useMe()
+
+  useEffect(() => {
+    if (expiresAt) scheduleRefreshAt(expiresAt)
+  }, [expiresAt])
+
+  useEffect(() => {
+    if (me) useAuthStore.getState().setUser(me)
+  }, [me])
+
+  if (!accessToken || isError) {
+    return <Navigate to="/login" replace state={{ from: location }} />
+  }
+
+  return <Outlet />
+}

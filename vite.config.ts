@@ -8,13 +8,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*.png', 'favicon.svg'],
+      includeAssets: ['icons/*.png', 'favicon.ico'],
       manifest: {
-        name: 'Breezy Stall',
+        name: 'BreezyStall',
         short_name: 'BreezyStall',
-        description: 'Breezy Stall tenant app',
-        theme_color: '#0d9488',
-        background_color: '#ffffff',
+        description: 'BreezyStall tenant app',
+        theme_color: '#1b1613',
+        background_color: '#1b1613',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
@@ -32,4 +32,18 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+    allowedHosts: [
+      '.trycloudflare.com',
+      '.ngrok-free.app',
+      '.ngrok.app',
+      '.ngrok.io',
+    ],
+  },
 })
