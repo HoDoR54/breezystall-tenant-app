@@ -1,3 +1,4 @@
+@import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque";
 
 *,
@@ -32,6 +33,31 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Tailwind theme tokens mapped onto the app's CSS variables so utilities
+   (bg-sidebar, text-muted-foreground, border-border, …) resolve correctly. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--foreground);
+  --color-muted: var(--panel-2);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--brand-500);
+  --color-primary: var(--brand-500);
+  --color-primary-foreground: #ffffff;
+  --color-accent: #4f3429;
+  --color-accent-foreground: #ffffff;
+  --color-sidebar: var(--panel);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-accent: var(--panel-2);
+  --color-sidebar-accent-foreground: var(--brand-400);
+  --color-sidebar-primary: var(--brand-500);
+  --color-sidebar-ring: var(--brand-500);
+}
+
 body {
   margin: 0;
 }
@@ -39,6 +65,8 @@ body {
 #root {
   min-height: 100svh;
 }
+
+@layer components {
 
 .app {
   display: flex;
@@ -322,4 +350,5 @@ body {
   to {
     transform: rotate(360deg);
   }
+}
 }

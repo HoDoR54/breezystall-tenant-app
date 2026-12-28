@@ -1,6 +1,7 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom'
 
 import ProtectedRoute from './ProtectedRoute'
+import DashboardLayout from '../layouts/DashboardLayout'
 import LoginPage from '../features/auth/LoginPage'
 import HomePage from '../pages/HomePage'
 
@@ -13,8 +14,13 @@ export const router = createBrowserRouter([
     element: <ProtectedRoute />,
     children: [
       {
-        path: '/',
-        element: <HomePage />,
+        element: <DashboardLayout />,
+        children: [
+          {
+            path: '/',
+            element: <HomePage />,
+          },
+        ],
       },
     ],
   },

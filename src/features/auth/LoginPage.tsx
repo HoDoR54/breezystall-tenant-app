@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 
 import { ApiError } from '../../lib/types'
+import { scheduleRefresh } from '../../lib/api'
 import { authApi } from './api'
+import { clearHandoff, readHandoff } from './handoff'
 import type { TwoFactorChallenge } from './api'
 import { useLogin, useVerifyTwoFactor } from './hooks'
 import { useAuthStore } from './store'
@@ -37,15 +39,35 @@ function errorMessage(error: unknown): string {
 export default function LoginPage() {
   const navigate = useNavigate()
   const accessToken = useAuthStore((s) => s.accessToken)
+  const setSession = useAuthStore((s) => s.setSession)
   const login = useLogin()
   const verifyTwoFactor = useVerifyTwoFactor()
 
   const [tenantSlug, setTenantSlug] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [challenge, setChallenge] = useState<TwoFactorChallenge | null>(null)
+  // Session handed off from the landing site's login form via URL fragment.
+  const [handoff] = useState(() => {
+    const h = readHandoff()
+    if (h) clearHandoff()
+    return h
+  })
+  const [challenge, setChallenge] = useState<TwoFactorChallenge | null>(() =>
+    handoff?.session.requiresTwoFactor && handoff.session.twoFactorToken
+      ? { tenantSlug: handoff.tenantSlug, twoFactorToken: handoff.session.twoFactorToken }
+      : null
+  )
   const [code, setCode] = useState('')
   const [requestCodeState, setRequestCodeState] = useState<'idle' | 'sending' | 'sent'>('idle')
+
+  useEffect(() => {
+    const session = handoff?.session
+    if (session?.accessToken && session.expiresIn && handoff) {
+      setSession(session, handoff.tenantSlug)
+      scheduleRefresh(session.expiresIn)
+      navigate('/', { replace: true })
+    }
+  }, [handoff, navigate, setSession])
 
   if (accessToken) {
     return <Navigate to="/" replace />
