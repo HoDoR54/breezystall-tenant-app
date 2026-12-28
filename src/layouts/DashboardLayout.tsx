@@ -3,10 +3,11 @@ import { Home, LogOut, Package, User } from 'lucide-react'
 
 import { useLogout } from '../features/auth/hooks'
 import { useAuthStore } from '../features/auth/store'
+import { useNavBadgeCounts } from '../lib/navBadges'
 
-const navItems = [
+const navItems: { title: string; icon: typeof Home; badgeKey?: string }[] = [
   { title: 'Home', icon: Home },
-  { title: 'Orders', icon: Package },
+  { title: 'Orders', icon: Package, badgeKey: 'orders_new' },
   { title: 'Profile', icon: User },
 ]
 
@@ -19,6 +20,7 @@ export default function DashboardLayout() {
   const user = useAuthStore((s) => s.user)
   const tenantSlug = useAuthStore((s) => s.tenantSlug)
   const logout = useLogout()
+  const badgeCounts = useNavBadgeCounts()
 
   const name = user ? `${user.firstName} ${user.lastName}`.trim() : 'Account'
   const initials = user ? initialsOf(user.firstName, user.lastName) : '?'
@@ -56,6 +58,13 @@ export default function DashboardLayout() {
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span>{item.title}</span>
+                  {item.badgeKey && (badgeCounts[item.badgeKey] ?? 0) > 0 && (
+                    <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
+                      {(badgeCounts[item.badgeKey] ?? 0) > 99
+                        ? '99+'
+                        : badgeCounts[item.badgeKey]}
+                    </span>
+                  )}
                 </button>
               )
             })}
