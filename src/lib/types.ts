@@ -5,6 +5,31 @@ export interface ApiResponse<T> {
   timestamp: string
 }
 
+export interface PageMetadata {
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+  first: boolean
+  last: boolean
+  empty: boolean
+}
+
+export interface PageParams {
+  page: number
+  size: number
+  sortBy?: string
+  direction?: 'ASC' | 'DESC'
+}
+
+export interface PageResponse<T> {
+  success: boolean
+  message?: string | null
+  data: T[]
+  timestamp: string
+  pageMetadata: PageMetadata
+}
+
 export interface ApiErrorBody {
   timestamp: string
   status: number

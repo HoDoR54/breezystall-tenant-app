@@ -1,26 +1,33 @@
-import { Outlet, useLocation } from 'react-router-dom'
-import { Home, LogOut, Package, User } from 'lucide-react'
+import { NavLink, Outlet } from 'react-router-dom'
+import { LogOut } from 'lucide-react'
 
-import { useLogout } from '../features/auth/hooks'
+import { navItems } from '../app/navigation'
+import type { NavItem } from '../app/navigation'
+import {
+  hasPermission,
+  useLogout,
+  usePermissions,
+} from '../features/auth/hooks'
 import { useAuthStore } from '../features/auth/store'
 import { useNavBadgeCounts } from '../lib/navBadges'
-
-const navItems: { title: string; icon: typeof Home; badgeKey?: string }[] = [
-  { title: 'Home', icon: Home },
-  { title: 'Orders', icon: Package, badgeKey: 'orders_new' },
-  { title: 'Profile', icon: User },
-]
 
 function initialsOf(firstName: string, lastName: string): string {
   return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase()
 }
 
+function badgeCount(item: NavItem, badgeCounts: Record<string, number>) {
+  return item.badgeKey ? (badgeCounts[item.badgeKey] ?? 0) : 0
+}
+
 export default function DashboardLayout() {
-  const { pathname } = useLocation()
   const user = useAuthStore((s) => s.user)
   const tenantSlug = useAuthStore((s) => s.tenantSlug)
+  const permissions = usePermissions()
   const logout = useLogout()
   const badgeCounts = useNavBadgeCounts()
+  const visibleNavItems = navItems.filter(
+    (item) => !item.permission || hasPermission(permissions, item.permission)
+  )
 
   const name = user ? `${user.firstName} ${user.lastName}`.trim() : 'Account'
   const initials = user ? initialsOf(user.firstName, user.lastName) : '?'
@@ -43,29 +50,30 @@ export default function DashboardLayout() {
             Menu
           </div>
           <div className="flex flex-col gap-1 px-1">
-            {navItems.map((item) => {
+            {visibleNavItems.map((item) => {
               const Icon = item.icon
-              const active = item.title === 'Home' && pathname === '/'
+              const count = badgeCount(item, badgeCounts)
               return (
-                <button
-                  key={item.title}
-                  type="button"
-                  className={`flex w-full items-center gap-2 rounded-md py-2 pl-3 pr-2 text-left text-sm font-medium transition-colors ${
-                    active
-                      ? 'bg-accent font-medium text-accent-foreground'
-                      : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
-                  }`}
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `flex w-full items-center gap-2 rounded-md py-2 pl-3 pr-2 text-left text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-accent font-medium text-accent-foreground'
+                        : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
+                    }`
+                  }
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span>{item.title}</span>
-                  {item.badgeKey && (badgeCounts[item.badgeKey] ?? 0) > 0 && (
+                  {count > 0 && (
                     <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
-                      {(badgeCounts[item.badgeKey] ?? 0) > 99
-                        ? '99+'
-                        : badgeCounts[item.badgeKey]}
+                      {count > 99 ? '99+' : count}
                     </span>
                   )}
-                </button>
+                </NavLink>
               )
             })}
           </div>
@@ -120,14 +128,15 @@ export default function DashboardLayout() {
         </main>
 
         <nav className="bottom-nav md:hidden">
-          {navItems.map((item) => (
-            <button
-              key={item.title}
-              type="button"
-              className={`nav-item${item.title === 'Home' && pathname === '/' ? ' active' : ''}`}
+          {visibleNavItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
             >
               {item.title}
-            </button>
+            </NavLink>
           ))}
         </nav>
       </div>

@@ -5,6 +5,24 @@ import type { TwoFactorVerifyRequest } from './api'
 import { useAuthStore } from './store'
 import { scheduleRefresh } from '../../lib/api'
 
+const EMPTY_PERMISSIONS: string[] = []
+
+export function hasPermission(
+  permissions: string[],
+  permission: string | string[]
+): boolean {
+  const required = Array.isArray(permission) ? permission : [permission]
+  return required.every((p) => permissions.includes(p))
+}
+
+export function usePermissions(): string[] {
+  return useAuthStore((s) => s.user?.permissions ?? EMPTY_PERMISSIONS)
+}
+
+export function useHasPermission(permission: string | string[]): boolean {
+  return hasPermission(usePermissions(), permission)
+}
+
 export function useLogin() {
   const setSession = useAuthStore((s) => s.setSession)
 

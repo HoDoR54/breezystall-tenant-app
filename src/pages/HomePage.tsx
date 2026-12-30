@@ -10,7 +10,7 @@ export default function HomePage() {
       <h2>
         Welcome <em>{name}</em>
       </h2>
-      <p>Your stalls and orders will appear here.</p>
+      <p>Your workspace is ready.</p>
     </section>
   )
 }

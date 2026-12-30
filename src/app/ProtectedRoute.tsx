@@ -8,9 +8,10 @@ import { useMe } from '../features/auth/hooks'
 export default function ProtectedRoute() {
   const accessToken = useAuthStore((s) => s.accessToken)
   const expiresAt = useAuthStore((s) => s.expiresAt)
+  const user = useAuthStore((s) => s.user)
   const location = useLocation()
 
-  const { data: me, isError } = useMe()
+  const { data: me, isError, isPending } = useMe()
 
   useEffect(() => {
     if (expiresAt) scheduleRefreshAt(expiresAt)
@@ -22,6 +23,14 @@ export default function ProtectedRoute() {
 
   if (!accessToken || isError) {
     return <Navigate to="/login" replace state={{ from: location }} />
+  }
+
+  if (!user && (isPending || me)) {
+    return (
+      <div className="auth-page">
+        <p className="auth-subtitle">Loading your workspace…</p>
+      </div>
+    )
   }
 
   return <Outlet />
