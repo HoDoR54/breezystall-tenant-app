@@ -19,6 +19,7 @@ export interface AuthUser {
   emailVerified: boolean
   twoFactorEnabled: boolean
   twoFactorMethod: TwoFactorMethod | null
+  mustChangePassword: boolean
   permissions: string[]
 }
 

@@ -24,6 +24,7 @@ React 19 / TypeScript tenant app (Vite 8, Tailwind v4, PWA) for BreezyStall tena
 - Tenant auth endpoints live under `/api/v1/tenant/auth/**`. Login requires `tenantSlug`; the tenant is resolved from the JWT `tenantId` claim, never sent as a tenant parameter.
 - Access token ~15 min, refresh token rotates on every use. `src/lib/api.ts` attaches the bearer token, single-flights refresh, retries one 401, and clears state → `/login` on refresh failure.
 - `ProtectedRoute` calls `/tenant/auth/me` when the stored user is missing and waits for it before rendering permission-dependent UI.
+- `AuthUser.mustChangePassword` (from `/me`/login) marks temporary-password accounts. `ProtectedRoute` redirects those users to `/change-password` (`ForcePasswordChangePage`); the backend rejects their tokens on every non-auth endpoint until the password is changed. On success all sessions are revoked server-side, so the page clears state and returns to `/login?passwordChanged=1`.
 - The landing site can hand off a session via URL fragment; `features/auth/handoff.ts` consumes it once on `/login`.
 - Shared types are in `src/lib/types.ts`: `ApiResponse<T>`, `PageResponse<T>`/`PageParams`, `ApiError`/`ApiErrorBody`. Backend errors are un-enveloped — branch on `errorCode`, never `message`.
 

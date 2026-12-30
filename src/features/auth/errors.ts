@@ -24,6 +24,8 @@ export function authErrorMessage(
     case 'TENANT_USER_NOT_FOUND':
     case 'AUTH_INVALID_CURRENT_PASSWORD':
       return 'Current password is incorrect.'
+    case 'AUTH_PASSWORD_UNCHANGED':
+      return 'New password must be different from the current password.'
     case 'AUTH_ACCOUNT_DISABLED':
       return error.message || 'This account is disabled.'
     case 'AUTH_INVALID_TWO_FACTOR_CODE':

@@ -6,6 +6,7 @@ import LoginPage from '../features/auth/LoginPage'
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage'
 import ResetPasswordPage from '../features/auth/ResetPasswordPage'
 import ProfilePage from '../features/auth/ProfilePage'
+import ForcePasswordChangePage from '../features/auth/ForcePasswordChangePage'
 import HomePage from '../pages/HomePage'
 
 export const router = createBrowserRouter([
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
   {
     element: <ProtectedRoute />,
     children: [
+      {
+        path: '/change-password',
+        element: <ForcePasswordChangePage />,
+      },
       {
         element: <DashboardLayout />,
         children: [
