@@ -1,4 +1,4 @@
-import { Home, type LucideIcon } from 'lucide-react'
+import { Home, User, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   title: string
@@ -14,4 +14,5 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { title: 'Home', to: '/', icon: Home, end: true },
+  { title: 'Profile', to: '/profile', icon: User, end: true },
 ]

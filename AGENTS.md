@@ -32,7 +32,7 @@ React 19 / TypeScript tenant app (Vite 8, Tailwind v4, PWA) for BreezyStall tena
 - `AuthUser.permissions` comes from `/tenant/auth/me` and the JWT claim snapshot.
 - Permission helpers: `usePermissions`, `useHasPermission`, `hasPermission` in `src/features/auth/hooks.ts`; `<Can>` in `src/features/auth/Can.tsx`; `<RequirePermission>` in `src/app/RequirePermission.tsx` for route guards.
 - Navigation is config-driven by `src/app/navigation.ts` (`NavItem[]`). Every page that should appear in the sidebar/bottom nav needs an item there; set `permission` to hide it and `badgeKey` for count pills fed by `src/lib/navBadges.ts`.
-- Do not add nav items for routes that do not exist yet. Orders/Profile were intentionally removed until those pages are implemented.
+- Do not add nav items for routes that do not exist yet. Orders is intentionally omitted until that page exists; Profile is implemented at `/profile`.
 
 ## UI conventions
 
@@ -42,8 +42,8 @@ React 19 / TypeScript tenant app (Vite 8, Tailwind v4, PWA) for BreezyStall tena
 
 ## Known gaps
 
-- Only the login flow and Home page exist. Tenant users/roles/permissions, profile/security (including 2FA UI and password reset pages), file upload UI, and all domain features are not implemented yet.
+- Login, forgot/reset password, Home, and Profile/security pages exist. Tenant users/roles/permissions admin screens, file upload UI, and all domain features are not implemented yet.
 - No test setup (no Vitest/Jest, no test script).
 - `<RequirePermission>` exists but is not used by any route yet.
 - `useNavBadgeCounts()` returns `{}` until real countable resources exist.
-- Backend tenant APIs for users/roles/files/2FA/password-reset already exist; frontend coverage is the missing piece.
+- Backend tenant APIs for users/roles/files exist; frontend coverage is the missing piece. Auth self-service (`/me`, change-password, 2FA setup/verify/disable) is implemented.

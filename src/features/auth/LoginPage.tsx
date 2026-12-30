@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 
 import { ApiError } from '../../lib/types'
@@ -38,6 +38,8 @@ function errorMessage(error: unknown): string {
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const passwordChanged = searchParams.get('passwordChanged') === '1'
   const accessToken = useAuthStore((s) => s.accessToken)
   const setSession = useAuthStore((s) => s.setSession)
   const login = useLogin()
@@ -134,6 +136,12 @@ export default function LoginPage() {
           </p>
         </div>
 
+        {passwordChanged && (
+          <p className="form-success">
+            Password updated. Sign in with your new password.
+          </p>
+        )}
+
         {!challenge ? (
           <>
             <label className="field">
@@ -171,6 +179,9 @@ export default function LoginPage() {
                 required
               />
             </label>
+            <Link className="link-btn" to="/forgot-password">
+              Forgot password?
+            </Link>
           </>
         ) : (
           <>

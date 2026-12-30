@@ -44,6 +44,8 @@ npm run dev
 - Access tokens are short-lived; refresh tokens rotate on every refresh. `src/lib/api.ts` serializes refresh calls and retries one 401.
 - The landing site can hand off an authenticated session through a URL fragment; `src/features/auth/handoff.ts` consumes it once on `/login`.
 - Two-factor login challenges are supported by the login page and auth API types.
+- Public `/forgot-password` and `/reset-password` pages consume the backend reset flow; reset links include `tenantSlug` + `token` query params.
+- `/profile` shows account state from `/tenant/auth/me`, supports self-service change-password (revokes refresh tokens → re-login), and manages opt-in 2FA enrollment (email code or authenticator app) and disable.
 - `/tenant/auth/me` refreshes the stored user/permissions on protected routes.
 
 Shared response types are in `src/lib/types.ts`:

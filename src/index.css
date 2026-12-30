@@ -342,6 +342,12 @@ body {
   color: #f87171;
 }
 
+.form-success {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #86efac;
+}
+
 .spin {
   animation: spin 1s linear infinite;
 }
