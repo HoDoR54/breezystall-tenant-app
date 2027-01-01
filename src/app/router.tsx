@@ -1,4 +1,4 @@
-import { Navigate, createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter } from 'react-router-dom'
 
 import ProtectedRoute from './ProtectedRoute'
 import DashboardLayout from '../layouts/DashboardLayout'
@@ -8,6 +8,7 @@ import ResetPasswordPage from '../features/auth/ResetPasswordPage'
 import ProfilePage from '../features/auth/ProfilePage'
 import ForcePasswordChangePage from '../features/auth/ForcePasswordChangePage'
 import HomePage from '../pages/HomePage'
+import NotFoundPage from '../pages/NotFoundPage'
 
 export const router = createBrowserRouter([
   {
@@ -42,10 +43,10 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: '*',
+        element: <NotFoundPage />,
+      },
     ],
-  },
-  {
-    path: '*',
-    element: <Navigate to="/" replace />,
   },
 ])
